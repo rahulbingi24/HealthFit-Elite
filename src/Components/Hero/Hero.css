@@ -1,0 +1,125 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background: url('../../Assets/gym-hero.webp') center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.85)
+    );
+    pointer-events: none;
+}
+
+/* Content wrapper */
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+    max-width: 900px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* Main heading */
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.hero-title span {
+    color: #ff6600;
+}
+
+/* Subtitle */
+.hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #e0e0e0;
+    max-width: 700px;
+    margin: 0 auto 36px;
+}
+
+/* Buttons wrapper */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Common button styles */
+.btn-primary,
+.btn-secondary {
+    padding: 14px 36px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Primary button */
+.btn-primary {
+    background-color: #ff6600;
+    border: none;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #e65c00;
+    transform: translateY(-2px);
+}
+
+/* Secondary button */
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ff6600;
+    color: #ff6600;
+}
+
+.btn-secondary:hover {
+    background-color: #ff6600;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Entrance animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+    }
+}
